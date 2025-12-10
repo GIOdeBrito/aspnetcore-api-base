@@ -1,0 +1,28 @@
+
+services:
+  api_dev:
+    container_name: net-api-development
+    build:
+      context: .
+      dockerfile: ./netapi-dev/Dockerfile
+    volumes:
+      - ./netapi-dev:/app
+    environment:
+      DOTNET_WATCH_RESTART_ON_RUDE_EDIT: "1"
+    ports:
+      - "3000:8080"
+    tty: true
+    #command: dotnet build -c Release
+    command: dotnet watch run
+
+  api_production:
+    container_name: net-api-production
+    build:
+      context: .
+      dockerfile: ./netapi-production/Dockerfile
+    ports:
+      - "3100:8080"
+    restart: always
+    tty: true
+    command: dotnet NetApi.dll
+
